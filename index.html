@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf6ee" />
+  <title>Untuk Zizahh · 30 Juz Bil Ghoib</title>
+  <style>
+    :root {
+      --bg-cream: #fbf6ee;
+      --bg-dot: #ecdfd0;
+      --border-soft: #eadbc7;
+      --ink-dark: #4b3121;
+      --ink-muted: #8b6c55;
+      --cat-orange: #e0823e;
+      --shadow-warm: 0 20px 52px rgba(109, 69, 43, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: ui-rounded, 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--ink-dark);
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* ======================================================
+       TOMBOL MUSIK MENGAMBANG
+    ====================================================== */
+    .music-fab {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 90;
+      appearance: none;
+      border: 1.5px solid #ead8c0;
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(75, 49, 33, 0.08);
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.12s ease;
+    }
+
+    .music-fab:active { transform: scale(0.95); }
+
+    .music-fab.is-waiting {
+      animation: musicPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 6px 18px rgba(224, 130, 62, 0.12), 0 0 0 0 rgba(224, 130, 62, 0.25); }
+      50%      { box-shadow: 0 6px 18px rgba(224, 130, 62, 0.2), 0 0 0 7px rgba(224, 130, 62, 0); }
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      width: 11px;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 2.5px;
+      height: 3px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .music-fab.is-on .eq-bars i:nth-child(1) { animation: eqBounce 0.62s ease-in-out infinite alternate; }
+    .music-fab.is-on .eq-bars i:nth-child(2) { animation: eqBounce 0.45s ease-in-out 0.1s infinite alternate; }
+    .music-fab.is-on .eq-bars i:nth-child(3) { animation: eqBounce 0.7s ease-in-out 0.2s infinite alternate; }
+
+    @keyframes eqBounce {
+      from { height: 3px; }
+      to   { height: 11px; }
+    }
+
+    /* ======================================================
+       ANIMASI TOMBOL PLAY BATU/KAYU 3D
+    ====================================================== */
+    .button-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(24px, env(safe-area-inset-top))
+        18px
+        max(28px, env(safe-area-inset-bottom));
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .btn-card {
+      position: relative;
+      width: min(100%, 380px);
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--border-soft);
+      border-radius: 32px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-warm);
+      overflow: hidden;
+      animation: cardPopIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes cardPopIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.92); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .btn-ambient-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .stone-arena {
+      position: relative;
+      width: 214px;
+      height: 204px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 158px;
+      height: 152px;
+      border-radius: 44% 56% 52% 48% / 48% 46% 54% 52%;
+      border: 2.5px solid rgba(224, 130, 62, 0.36);
+      background: radial-gradient(circle, rgba(245, 185, 105, 0.16) 0%, rgba(245, 185, 105, 0) 70%);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .pulse-ring.r1 {
+      animation: ringExpand 2.3s cubic-bezier(0.22, 0.85, 0.36, 1) infinite;
+    }
+
+    .pulse-ring.r2 {
+      animation: ringExpand 2.3s cubic-bezier(0.22, 0.85, 0.36, 1) 1.15s infinite;
+    }
+
+    @keyframes ringExpand {
+      0%   { opacity: 0.72; transform: scale(0.84); }
+      100% { opacity: 0;    transform: scale(1.38); }
+    }
+
+    .stone-floor-shadow {
+      position: absolute;
+      bottom: 12px;
+      width: 146px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(50, 24, 12, 0.28) 0%, rgba(50, 24, 12, 0) 74%);
+      pointer-events: none;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .stone-btn {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      outline: none;
+      transform-origin: center 62%;
+      animation: stonePopIn 0.82s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+                 stoneFloat 2.8s ease-in-out 0.85s infinite;
+    }
+
+    .stone-btn.is-pressing {
+      animation: none !important;
+    }
+
+    @keyframes stonePopIn {
+      0%   { opacity: 0; transform: translateY(-28px) scale(0.45) rotate(-6deg); }
+      55%  { opacity: 1; transform: translateY(6px) scale(1.06) rotate(2deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    @keyframes stoneFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50%      { transform: translateY(-6px) scale(1.022); }
+    }
+
+    .stone-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .stone-cap {
+      transform: translateY(0px);
+      transition: transform 0.13s cubic-bezier(0.25, 0.9, 0.35, 1.2), filter 0.18s ease;
+    }
+
+    @media (hover: hover) {
+      .stone-btn:hover .stone-cap {
+        transform: translateY(3px);
+        filter: brightness(1.06);
+      }
+    }
+
+    .stone-btn:active .stone-cap,
+    .stone-btn.is-pressing .stone-cap {
+      transform: translateY(20px);
+      transition: transform 0.08s ease-out;
+      filter: brightness(0.96);
+    }
+
+    .stone-btn:active ~ .stone-floor-shadow,
+    .stone-btn.is-pressing ~ .stone-floor-shadow {
+      transform: scale(0.9);
+      opacity: 0.5;
+    }
+
+    .stone-btn:focus-visible {
+      outline: 3px solid var(--cat-orange);
+      outline-offset: 4px;
+      border-radius: 36px;
+    }
+
+    .btn-hint {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cat-orange);
+      min-height: 20px;
+      animation: hintPulse 2.1s ease-in-out infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.72; }
+      50%      { opacity: 1; }
+    }
+
+    .btn-hint.is-opening {
+      animation: none;
+      color: #6b3f23;
+    }
+
+    .btn-spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      font-weight: 800;
+      font-size: 17px;
+      line-height: 1;
+      animation: sparkBurst 0.65s ease-out forwards;
+    }
+
+    @keyframes sparkBurst {
+      0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.25) rotate(var(--br)); }
+    }
+
+    .ambient-dot {
+      position: absolute;
+      font-size: 13px;
+      color: #e9a962;
+      opacity: 0;
+      pointer-events: none;
+      animation: ambientFloat var(--dur, 4.5s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes ambientFloat {
+      0%   { opacity: 0; transform: translateY(10px) scale(0.6); }
+      30%  { opacity: 0.72; }
+      70%  { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop preload="auto" playsinline></audio>
+
+  <button id="musicFab" class="music-fab" type="button" aria-pressed="false" aria-label="Nyalakan atau matikan musik">
+    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="musicLabel">Musik</span>
+  </button>
+
+  <main id="buttonScreen" class="button-screen" aria-label="Tombol mulai hadiah">
+    <div class="btn-card">
+      <div id="btnAmbientLayer" class="btn-ambient-layer" aria-hidden="true"></div>
+
+      <div id="stoneArena" class="stone-arena">
+        <span class="pulse-ring r1" aria-hidden="true"></span>
+        <span class="pulse-ring r2" aria-hidden="true"></span>
+
+        <button id="stoneBtn" class="stone-btn" type="button" aria-label="Tekan tombol Play untuk membuka kejutan">
+          <svg class="stone-layer stone-base" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="sideGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2c160d" />
+                <stop offset="16%" stop-color="#5d2d18" />
+                <stop offset="28%" stop-color="#3c1b0e" />
+                <stop offset="50%" stop-color="#2b1209" />
+                <stop offset="72%" stop-color="#5c2b17" />
+                <stop offset="86%" stop-color="#8b4728" />
+                <stop offset="100%" stop-color="#31150a" />
+              </linearGradient>
+              <clipPath id="baseClip">
+                <path d="M68,54 C92,50 112,50 134,55 C154,60 168,72 175,88 C181,103 179,124 170,139 C159,156 142,168 122,172 C100,176 76,174 56,166 C39,158 27,143 23,124 C20,108 24,86 35,71 C44,60 55,56 68,54 Z" />
+              </clipPath>
+            </defs>
+
+            <path
+              d="M68,30 C92,26 112,26 134,31 C154,36 168,48 175,64 C180,75 180,108 179,119 C177,132 173,139 167,147 C156,161 140,171 122,174 C100,178 76,176 56,168 C39,160 27,145 23,126 C21,115 21,82 24,71 C27,59 31,52 37,45 C46,35 56,32 68,30 Z"
+              fill="url(#sideGrad)"
+              stroke="#200d07"
+              stroke-width="6.5"
+              stroke-linejoin="round"
+            />
+
+            <g clip-path="url(#baseClip)">
+              <rect x="33" y="102" width="11" height="72" rx="5" fill="#8b4829" opacity="0.7" />
+              <rect x="38" y="122" width="4" height="44" rx="2" fill="#e9b289" opacity="0.65" />
+              <rect x="52" y="118" width="6" height="54" rx="3" fill="#210d07" opacity="0.55" />
+              <rect x="139" y="112" width="9" height="62" rx="4.5" fill="#9c5433" opacity="0.78" />
+              <rect x="152" y="104" width="6" height="62" rx="3" fill="#f3c59e" opacity="0.72" />
+              <rect x="163" y="96" width="5" height="64" rx="2.5" fill="#240e07" opacity="0.55" />
+              <path
+                d="M28,136 C44,160 76,174 116,171 C146,168 166,154 175,134 L179,178 L20,178 Z"
+                fill="#1d0b06"
+                opacity="0.34"
+              />
+            </g>
+          </svg>
+
+          <svg class="stone-layer stone-cap" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="capGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+                <stop offset="0%" stop-color="#ac683f" />
+                <stop offset="32%" stop-color="#874c2c" />
+                <stop offset="78%" stop-color="#62341e" />
+                <stop offset="100%" stop-color="#522a17" />
+              </linearGradient>
+              <linearGradient id="rimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d79667" stop-opacity="0.88" />
+                <stop offset="55%" stop-color="#9e5a36" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#3e1d10" stop-opacity="0.5" />
+              </linearGradient>
+              <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#fff4e6" stop-opacity="0" />
+                <stop offset="50%" stop-color="#fff4e6" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#fff4e6" stop-opacity="0" />
+              </linearGradient>
+              <clipPath id="capClip">
+                <path d="M68,30 C92,26 112,26 134,31 C154,36 168,48 175,64 C181,79 179,100 170,115 C159,132 142,144 122,148 C100,152 76,150 56,142 C39,134 27,119 23,100 C20,84 24,62 35,47 C44,36 55,32 68,30 Z" />
+              </clipPath>
+            </defs>
+
+            <path
+              d="M68,30 C92,26 112,26 134,31 C154,36 168,48 175,64 C181,79 179,100 170,115 C159,132 142,144 122,148 C100,152 76,150 56,142 C39,134 27,119 23,100 C20,84 24,62 35,47 C44,36 55,32 68,30 Z"
+              fill="url(#capGrad)"
+              stroke="#200d07"
+              stroke-width="6.5"
+              stroke-linejoin="round"
+            />
+
+            <g clip-path="url(#capClip)">
+              <path
+                d="M68,36 C92,32 112,32 134,37 C151,41 164,52 170,66 C175,79 173,98 165,112 C155,127 139,138 120,142 C100,145 77,144 58,136 C43,129 32,115 29,98 C26,84 30,64 40,51 C48,41 57,38 68,36 Z"
+                fill="none"
+                stroke="url(#rimGrad)"
+                stroke-width="4"
+              />
+              <ellipse cx="98" cy="48" rx="52" ry="18" fill="#d99a6d" opacity="0.22" />
+              <rect x="-110" y="14" width="60" height="160" fill="url(#sheenGrad)" transform="skewX(-22)">
+                <animate attributeName="x" values="-110;260;260" keyTimes="0;0.42;1" dur="3.4s" repeatCount="indefinite" />
+              </rect>
+            </g>
+
+            <path
+              d="M84,65 L133,93 L84,121 Z"
+              fill="#35180c"
+              opacity="0.58"
+              stroke="#35180c"
+              stroke-width="11"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M84,61 L133,89 L84,117 Z"
+              fill="#fae1c0"
+              stroke="#fae1c0"
+              stroke-width="11"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+
+        <div class="stone-floor-shadow" aria-hidden="true"></div>
+      </div>
+
+      <p id="btnHint" class="btn-hint">Tap tombol Play-nya ya</p>
+    </div>
+  </main>
+
+  <script>
+    const CONFIG = {
+      targetUrl: 'flower.html',
+      audioSrc: 'lagu.mp3',
+      audioVolume: 0.65,
+      redirectDelayMs: 520
+    };
+
+    const el = {
+      bgMusic: document.getElementById('bgMusic'),
+      musicFab: document.getElementById('musicFab'),
+      musicLabel: document.getElementById('musicLabel'),
+      btnAmbientLayer: document.getElementById('btnAmbientLayer'),
+      stoneArena: document.getElementById('stoneArena'),
+      stoneBtn: document.getElementById('stoneBtn'),
+      btnHint: document.getElementById('btnHint')
+    };
+
+    const Sound = (() => {
+      const audio = el.bgMusic;
+      let audioFailed = false;
+      let userMuted = false;
+      let isPlaying = false;
+      let needsUnlock = true;
+      let fadeTimer = null;
+
+      let actx = null;
+      let sfxGain = null;
+      let fbTimer = null;
+      let fbStep = 0;
+
+      const MELODY = [
+        659.25, 0, 783.99, 880, 783.99, 0, 659.25, 587.33,
+        523.25, 0, 587.33, 659.25, 0, 523.25, 0, 0,
+        880, 0, 783.99, 698.46, 659.25, 0, 698.46, 880,
+        1046.5, 0, 987.77, 880, 783.99, 0, 0, 0
+      ];
+
+      function initFile() {
+        const src = (CONFIG.audioSrc || '').trim();
+        if (!src) {
+          audioFailed = true;
+          return;
+        }
+        audio.src = src;
+        audio.addEventListener('error', () => {
+          audioFailed = true;
+          if (!userMuted && !needsUnlock) startFallbackMusic();
+        }, { once: true });
+      }
+
+      function ensureAC() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!actx) {
+          actx = new AC();
+          sfxGain = actx.createGain();
+          sfxGain.gain.value = 0.25;
+          sfxGain.connect(actx.destination);
+        }
+        if (actx.state === 'suspended') actx.resume().catch(() => {});
+        return actx;
+      }
+
+      function playPluck(freq, dur, vol) {
+        if (!actx || !sfxGain || !freq) return;
+        const now = actx.currentTime;
+        const osc = actx.createOscillator();
+        const g = actx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(vol, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(sfxGain);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      function startFallbackMusic() {
+        if (fbTimer || userMuted) return;
+        const ac = ensureAC();
+        if (!ac || ac.state === 'suspended') {
+          needsUnlock = true;
+          updateUI();
+          return;
+        }
+        isPlaying = true;
+        needsUnlock = false;
+        fbTimer = setInterval(() => {
+          if (userMuted || document.visibilityState !== 'visible') return;
+          const f = MELODY[fbStep % MELODY.length];
+          if (f) playPluck(f, 0.48, 0.18);
+          fbStep++;
+        }, 280);
+        updateUI();
+      }
+
+      function stopFallbackMusic() {
+        clearInterval(fbTimer);
+        fbTimer = null;
+      }
+
+      function fadeInAudio() {
+        clearInterval(fadeTimer);
+        audio.volume = 0;
+        const target = Math.max(0.05, Math.min(1, CONFIG.audioVolume));
+        fadeTimer = setInterval(() => {
+          if (audio.paused || userMuted) {
+            clearInterval(fadeTimer);
+            return;
+          }
+          const next = Math.min(target, audio.volume + target / 18);
+          audio.volume = next;
+          if (next >= target) clearInterval(fadeTimer);
+        }, 65);
+      }
+
+      function startPlay(fromGesture = false) {
+        if (userMuted) return;
+        if (fromGesture) ensureAC();
+
+        if (!audioFailed && (CONFIG.audioSrc || '').trim()) {
+          audio.play().then(() => {
+            isPlaying = true;
+            needsUnlock = false;
+            fadeInAudio();
+            updateUI();
+          }).catch(() => {
+            if (fromGesture) {
+              if (audioFailed) startFallbackMusic();
+            } else {
+              needsUnlock = true;
+              updateUI();
+            }
+          });
+        } else if (fromGesture) {
+          startFallbackMusic();
+        } else {
+          needsUnlock = true;
+          updateUI();
+        }
+      }
+
+      function fadeOutAndStop(ms = 420) {
+        clearInterval(fadeTimer);
+        stopFallbackMusic();
+        if (!isPlaying && audio.paused) {
+          updateUI();
+          return;
+        }
+        isPlaying = false;
+        const startVol = audio.volume;
+        const steps = Math.max(1, Math.round(ms / 50));
+        let i = 0;
+        fadeTimer = setInterval(() => {
+          i++;
+          audio.volume = Math.max(0, startVol * (1 - i / steps));
+          if (i >= steps) {
+            clearInterval(fadeTimer);
+            audio.pause();
+            try { audio.currentTime = 0; } catch (_) {}
+          }
+        }, 50);
+        updateUI();
+      }
+
+      function unlockOnFirstGesture() {
+        if (!needsUnlock || userMuted) return;
+        startPlay(true);
+      }
+
+      function toggle() {
+        if (isPlaying && !userMuted) {
+          userMuted = true;
+          isPlaying = false;
+          clearInterval(fadeTimer);
+          audio.pause();
+          stopFallbackMusic();
+        } else {
+          userMuted = false;
+          startPlay(true);
+        }
+        updateUI();
+      }
+
+      function updateUI() {
+        const active = isPlaying && !userMuted;
+        el.musicFab.classList.toggle('is-on', active);
+        el.musicFab.classList.toggle('is-waiting', needsUnlock && !userMuted && !active);
+        el.musicFab.setAttribute('aria-pressed', String(active));
+        if (userMuted) el.musicLabel.textContent = 'Musik Mati';
+        else if (needsUnlock && !active) el.musicLabel.textContent = 'Putar Musik';
+        else el.musicLabel.textContent = 'Musik';
+      }
+
+      function playStoneClick() {
+        if (userMuted) return;
+        const ac = ensureAC();
+        if (!ac || ac.state === 'suspended') return;
+        try {
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(92, now + 0.085);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.32, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+          osc.connect(g);
+          g.connect(sfxGain);
+          osc.start(now);
+          osc.stop(now + 0.12);
+          setTimeout(() => { if (!userMuted) playPluck(783.99, 0.35, 0.16); }, 65);
+          setTimeout(() => { if (!userMuted) playPluck(1046.5, 0.48, 0.18); }, 135);
+        } catch (_) {}
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (userMuted || needsUnlock || !isPlaying) return;
+        if (document.visibilityState === 'hidden') {
+          audio.pause();
+        } else if (!audioFailed && (CONFIG.audioSrc || '').trim()) {
+          audio.play().catch(() => {});
+        }
+      });
+
+      initFile();
+      return { startPlay, fadeOutAndStop, unlockOnFirstGesture, toggle, playStoneClick, ensureAC, updateUI };
+    })();
+
+    let isRedirecting = false;
+    let redirectTimer = null;
+
+    el.musicFab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      Sound.toggle();
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('#musicFab') || e.target.closest('#stoneBtn')) return;
+      Sound.unlockOnFirstGesture();
+    }, { passive: true });
+
+    function initButtonAmbience() {
+      el.btnAmbientLayer.innerHTML = '';
+      const spots = [
+        { x: '12%', y: '18%', ch: '✦', dur: '4.2s', delay: '0s' },
+        { x: '84%', y: '22%', ch: '✧', dur: '4.8s', delay: '0.7s' },
+        { x: '10%', y: '72%', ch: '❀', dur: '5.1s', delay: '1.2s' },
+        { x: '87%', y: '66%', ch: '✦', dur: '4.4s', delay: '0.3s' },
+        { x: '22%', y: '44%', ch: '·', dur: '3.9s', delay: '1.8s' },
+        { x: '78%', y: '46%', ch: '·', dur: '4.0s', delay: '0.9s' }
+      ];
+      spots.forEach((s) => {
+        const span = document.createElement('span');
+        span.className = 'ambient-dot';
+        span.textContent = s.ch;
+        span.style.left = s.x;
+        span.style.top = s.y;
+        span.style.setProperty('--dur', s.dur);
+        span.style.setProperty('--delay', s.delay);
+        el.btnAmbientLayer.appendChild(span);
+      });
+    }
+
+    function spawnStoneBurst() {
+      const glyphs = ['✦', '✧', '♥', '❀'];
+      const colors = ['#f5b969', '#e0823e', '#fae1c0', '#ff8fa3'];
+      const total = 12;
+      for (let i = 0; i < total; i++) {
+        const ang = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.25;
+        const dist = 74 + Math.random() * 44;
+        const n = document.createElement('span');
+        n.className = 'btn-spark';
+        n.textContent = glyphs[i % glyphs.length];
+        n.style.color = colors[i % colors.length];
+        n.style.setProperty('--bx', `${Math.cos(ang) * dist}px`);
+        n.style.setProperty('--by', `${Math.sin(ang) * dist}px`);
+        n.style.setProperty('--br', `${(Math.random() - 0.5) * 50}deg`);
+        el.stoneArena.appendChild(n);
+        const rm = () => { if (n.parentNode) n.remove(); };
+        n.addEventListener('animationend', rm, { once: true });
+        setTimeout(rm, 750);
+      }
+    }
+
+    el.stoneBtn.addEventListener('click', () => {
+      if (isRedirecting) return;
+      isRedirecting = true;
+
+      Sound.ensureAC();
+      Sound.playStoneClick();
+      Sound.fadeOutAndStop(420);
+
+      el.stoneBtn.classList.add('is-pressing');
+      el.btnHint.textContent = 'Membuka kejutan…';
+      el.btnHint.classList.add('is-opening');
+      spawnStoneBurst();
+
+      redirectTimer = setTimeout(() => {
+        window.location.href = CONFIG.targetUrl;
+      }, CONFIG.redirectDelayMs);
+    });
+
+    window.addEventListener('pageshow', () => {
+      clearTimeout(redirectTimer);
+      isRedirecting = false;
+      el.stoneBtn.classList.remove('is-pressing');
+      el.btnHint.textContent = 'Tap tombol Play-nya ya';
+      el.btnHint.classList.remove('is-opening');
+    });
+
+    initButtonAmbience();
+    Sound.startPlay(false);
+  </script>
+</body>
+</html>
